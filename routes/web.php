@@ -1,7 +1,6 @@
 <?php
 
 use Illuminate\Support\Facades\Route;
-use Inertia\Inertia;
 
 Route::redirect('/', '/login');
 
@@ -11,8 +10,17 @@ Route::middleware('guest')->group(function () {
 });
 
 Route::middleware('auth')->group(function () {
-    Route::get('dashboard', function () {
-        return Inertia::render('Dashboard');
-    })->name('dashboard');
     Route::post('/logout', [App\Http\Controllers\Auth\AuthController::class, 'logout'])->name('logout');
+});
+
+Route::middleware(['auth', 'role:admin'])->group(function () {
+    Route::get('admin-dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('admin-dashboard');
+});
+
+Route::middleware(['auth', 'role:super-admin'])->group(function () {
+    Route::get('dashboard', [\App\Http\Controllers\DashboardController::class, 'index'])->name('dashboard');
+});
+
+Route::get('unauthorized', function () {
+    return \Inertia\Inertia::render('Unauthorized');
 });

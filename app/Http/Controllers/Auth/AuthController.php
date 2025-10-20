@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 
 class AuthController extends Controller
@@ -20,8 +21,17 @@ class AuthController extends Controller
         if (Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
             $request->session()->regenerate();
 
+            $user = Auth::user();
+
+            if ($user->hasRole('admin')) {
+                return redirect()->intended('admin-dashboard');
+            }
+
             return redirect()->intended('dashboard');
         }
+        throw ValidationException::withMessages([
+            'email' => 'Email or password in incorrect',
+        ]);
     }
 
     public function logout(Request $request)
