@@ -14,16 +14,40 @@ export const items: MenuItem[] = [
   },
   { label: 'Calendar', to: '#', icon: 'lucide:calendar' },
   { label: 'User Profile', to: '#', icon: 'lucide:circle-user' },
-  { label: 'Task', to: '#', icon: 'lucide:copy' },
-  { label: 'Forms', to: '#', icon: 'lucide:file-text' },
-  { label: 'Tables', to: '#', icon: 'lucide:table' },
-  { label: 'Pages', to: '#', icon: 'lucide:files' },
+  { label: 'Task', to: '#', icon: 'lucide:copy',
+    children: [
+      { label: 'Task List', to: '#' },
+      { label: 'Kanban Board', to: '#' },
+    ]
+  },
+  { label: 'Forms', to: '#', icon: 'lucide:file-text',
+    children: [
+      { label: 'Form Elements', to: '#' },
+      { label: 'Form Layouts', to: '#' },
+      { label: 'Form Validation', to: '#' },
+    ]
+  },
+  { label: 'Tables', to: '#', icon: 'lucide:table',
+    children: [
+      { label: 'Basic Tables', to: '#' },
+      { label: 'Data Tables', to: '#' },
+      { label: 'Responsive Tables', to: '#' },
+    ]
+  },
+  { label: 'Pages', to: '#', icon: 'lucide:files',
+    children: [
+      { label: 'Profile', to: '#' },
+      { label: 'Settings', to: '#' },
+      { label: 'Pricing', to: '#' },
+      { label: 'FAQ', to: '#' },
+    ]
+  },
   { label: 'SUPPORT', isHeader: true},
-  { label: 'Chat', to: '#', icon: 'lucide:book-open' },
-  { label: 'Email', to: '#', icon: 'lucide:book-open' },
-  { label: 'Invoice', to: '#', icon: 'lucide:help-circle' },
+  { label: 'Chat', to: '#', icon: 'ep:chat-dot-round' },
+  { label: 'Email', to: '#', icon: 'ic:outline-email' },
+  { label: 'Invoice', to: '#', icon: 'tabler:file-invoice' },
   { label: 'Others', isHeader: true},
-  { label: 'Charts', to: '#', icon: 'lucide:help-circle' },
-  { label: 'UI Elements', to: '#', icon: 'lucide:help-circle' },
-  { label: 'Authentication', to: '#', icon: 'lucide:help-circle' },
+  { label: 'Charts', to: '#', icon: 'mage:chart-25' },
+  { label: 'UI Elements', to: '#', icon: 'humbleicons:box' },
+  { label: 'Authentication', to: '#', icon: 'lineicons:plug-1' },
 ]

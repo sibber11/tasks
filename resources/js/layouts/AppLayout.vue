@@ -70,7 +70,7 @@ const closeSidebar = () => {
       <AppHeader :title="props.title" @toggle-sidebar="toggleSidebar" />
 
       <!-- Content -->
-      <main class="flex-1 overflow-auto p-4 bg-[#F9FAFB]">
+      <main class="flex-1 overflow-auto p-4 md:p-6 bg-[#F9FAFB]">
         <slot />
       </main>
     </div>

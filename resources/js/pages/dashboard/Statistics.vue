@@ -79,6 +79,8 @@ const chartOptions = {
       },
       ticks: {
         stepSize: 200,
+        padding: 15,
+        color: '#344054',
       },
     },
   },
@@ -87,7 +89,7 @@ const chartOptions = {
 </script>
 
 <template>
-  <div style="height: 200px;">
+  <div class="h-[276px] 2xl:h-[350px]">
     <Line v-if="chartData" id="my-chart-id" :options="chartOptions" :data="chartData" />
   </div>
 </template>
