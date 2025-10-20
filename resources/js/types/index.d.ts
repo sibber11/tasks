@@ -17,3 +17,17 @@ export interface User {
     created_at: string;
     updated_at: string;
 }
+
+export type MenuItem = {
+  label: string
+  isHeader?: boolean
+  to?: string
+  icon?: string
+  children?: MenuItem[]
+  badge?: {
+    text: string
+    class?: string
+    bgColor?: string
+  }
+  isActive?: boolean
+}
