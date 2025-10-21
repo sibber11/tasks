@@ -7,6 +7,7 @@ Built with Laravel 12 and Inertia.js, this application has role-based access con
 - [Requirements](#requirements)
 - [Setup Instructions](#setup-instructions)
 - [Test Users](#test-user-credentials)
+- [Logout Instructions](#how-to-logout)
 - [API Documentation](#api-documentation)
 - [Role-Based Access Control (RBAC)](#role-based-access-control-rbac)
 
@@ -101,6 +102,11 @@ php artisan serve
 The application will be available at `http://localhost:8000`
 
 ## Test user credentials
+
+### How to logout
+
+click on the user avatar in the top right corner.
+
 
 ### Super Admin
 
