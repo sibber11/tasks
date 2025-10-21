@@ -9,6 +9,7 @@ class RoleMiddleware
 {
     public function handle(Request $request, Closure $next, ...$roles)
     {
+        // Check if the user has any of the required roles
         if (! $request->user()->hasRole($roles)) {
             abort(403, 'Unauthorized');
         }

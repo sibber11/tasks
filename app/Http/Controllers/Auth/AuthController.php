@@ -23,6 +23,7 @@ class AuthController extends Controller
 
             $user = Auth::user();
 
+            // if user is admin, redirect to admin dashboard
             if ($user->hasRole('admin')) {
                 return redirect()->intended('admin-dashboard');
             }
